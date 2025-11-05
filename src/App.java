@@ -1,41 +1,59 @@
+import java.util.Arrays;
+
 public class App {
-    public static void main(String[] args) throws Exception {
-        System.out.println("Hello, World!");
+
+    private static final int[] ARREGLO_ORIGINAL = {19, 24, -19, -28, 5, 30, -12, 34, -9, 52, 0, 45};
+
+    public static void main(String[] args) {
         View view = new View();
-        view.shorOrder();
-        view.showMenu();
-        view.inputOption(4);
-        int[] numeros =new int[]{5,3,8,6,2};
-        while (true) { 
+
+        System.out.println("=================================================");
+        System.out.println("   ALGORITMOS DE ORDENAMIENTO - UPS");
+        System.out.println("=================================================");
+
+        while (true) {
+            view.printArray("Arreglo Original", ARREGLO_ORIGINAL);
+            
             view.showMenu();
-            int option=view.inputOption(4);
-            int orden=view.inputOption(2);
-                    boolean orderOpt=orden==1;
-                    view.showPasosMenu();
-                    int pasos=view.inputOption(2);
-                    SortSelecction sortSelecction=new SortSelecction();
-            switch (option) {
+            int opcion = view.inputOption(4, "Seleccione el método de ordenamiento: ");
+
+            if (opcion == 4) {
+                System.out.println("Saliendo... Gracias!");
+                break;
+            }
+
+            view.showOrder();
+            boolean asc = view.inputOption(2, "Ascendente(1) / Descendente(2): ") == 1;
+
+            view.showPasosMenu();
+            boolean steps = view.inputOption(2, "Mostrar pasos? (1=Sí, 2=No): ") == 1;
+
+            int[] copia = Arrays.copyOf(ARREGLO_ORIGINAL, ARREGLO_ORIGINAL.length);
+            int[] metricas = new int[2];
+
+            switch (opcion) {
                 case 1:
-                    System.out.println("Burbuja");
-                    sortSelecction.sort(numeros, orderOpt, pasos==1);
+                    System.out.println("\n--- MÉTODO SELECCIÓN ---");
+                    SortSelection sel = new SortSelection();
+                    metricas = sel.sort(copia, asc, steps);
                     break;
                 case 2:
-                    System.out.println("Seleccion");
-                    sortSelecction.sort(numeros, orderOpt, pasos==1);
+                    System.out.println("\n--- MÉTODO INSERCIÓN ---");
+                    metodoInsercion ins = new metodoInsercion();
+                    metricas = ins.sort(copia, asc, steps);
                     break;
                 case 3:
-                    System.out.println("insercion");
-                    break;  
-                case 4:
-                    System.out.println("Salir");
-                    System.exit(0);
-                    break;
-            
-                default:
-
+                    System.out.println("\n--- MÉTODO BURBUJA MEJORADO ---");
+                    BurbujaMejorado bur = new BurbujaMejorado();
+                    metricas = bur.sort(copia, asc, steps);
                     break;
             }
-        }
 
+            System.out.println("\n-- FIN DEL MÉTODO --");
+            view.printArray("Arreglo Ordenado", copia);
+            System.out.println("Comparaciones Totales -> " + metricas[0]);
+            System.out.println("Cambios Totales -> " + metricas[1]);
+            System.out.println("=================================================\n");
+        }
     }
 }

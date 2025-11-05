@@ -1,53 +1,45 @@
-
 import java.util.Scanner;
 
 public class View {
     private final Scanner scanner;
-    public View(){
-        System.out.println("Metodos de ordenamineto");
-         scanner = new Scanner(System.in);;
+
+    public View() {
+        scanner = new Scanner(System.in);
     }
 
-    public void showMenu(){
-        System.out.println("\n Menu metodos");
-        System.out.println("1. Burbuja");
-        System.out.println("2. Seleccion");
-        System.out.println("3. Insercion");
+    public void showMenu() {
+        System.out.println("\n1. Selección");
+        System.out.println("2. Inserción");
+        System.out.println("3. Burbuja Mejorado");
         System.out.println("4. Salir");
-        System.out.println("Elija una opcion: ");
     }
 
-    public int inputOption(int max){
-        int option =-1;
-        while (true) { 
-            if (scanner.hasNextInt()) {
-                option=scanner.nextInt();
-                if (option>=1&& option<=max) {
-                    break;
-                }
-            }
-            else{
-                scanner.next();
-            }
-            System.out.println("Opcion Invalida ingrese otra ves");
-            
+    public int inputOption(int max, String msg) {
+        System.out.print(msg);
+        while (!scanner.hasNextInt()) {
+            scanner.next();
+            System.out.print("Entrada inválida. Intente nuevamente: ");
         }
-        return option;
+        int op = scanner.nextInt();
+        if (op < 1 || op > max) return inputOption(max, msg);
+        return op;
     }
 
-    public void shorOrder(){
-        System.out.println("Seleccione el Orden");
+    public void showOrder() {
+        System.out.println("\nSeleccione el orden:");
         System.out.println("1. Ascendente");
         System.out.println("2. Descendente");
-        System.out.println("Elija una opcion: " );
-
     }
 
-    public  void showPasosMenu(){
-        System.out.println("ver los pasos");
-        System.out.println("1. Si");
+    public void showPasosMenu() {
+        System.out.println("\n¿Desea ver los pasos?");
+        System.out.println("1. Sí");
         System.out.println("2. No");
-        System.out.println("Elija una opcion: " );
     }
-    
+
+    public void printArray(String titulo, int[] array) {
+        System.out.print(titulo + " -> ");
+        for (int num : array) System.out.print(num + " ");
+        System.out.println();
+    }
 }
